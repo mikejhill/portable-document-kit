@@ -1,6 +1,6 @@
 {
   "name": "@mikejhill/portable-document-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Validated document definitions, semantic commands, capability ports, and workspace state machines.",
   "type": "module",
   "license": "MIT",

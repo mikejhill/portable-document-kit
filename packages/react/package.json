@@ -1,6 +1,6 @@
 {
   "name": "@mikejhill/portable-document-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional React providers, hooks, selectors, actions, and workspace lifecycle bindings.",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "build": "tsup src/index.tsx --format esm --dts --clean --sourcemap --external react"
   },
   "dependencies": {
-    "@mikejhill/portable-document-core": "^0.1.0"
+    "@mikejhill/portable-document-core": "^0.1.1"
   },
   "peerDependencies": {
     "react": ">=18.3.0"

@@ -1,6 +1,6 @@
 {
   "name": "@mikejhill/portable-document-codec",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Versioned portable snapshot envelopes, serializers, compression, and legacy decoding.",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "build": "tsup src/index.ts --format esm --dts --clean --sourcemap"
   },
   "dependencies": {
-    "@mikejhill/portable-document-core": "^0.1.0",
+    "@mikejhill/portable-document-core": "^0.1.1",
     "lz-string": "^1.5.0"
   }
 }
