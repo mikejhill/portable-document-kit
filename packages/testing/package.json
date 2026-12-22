@@ -1,6 +1,6 @@
 {
   "name": "@mikejhill/portable-document-testing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In-memory reference adapters, deterministic clocks, and provider conformance utilities.",
   "type": "module",
   "license": "MIT",
@@ -30,6 +30,6 @@
     "build": "tsup src/index.ts --format esm --dts --clean --sourcemap"
   },
   "dependencies": {
-    "@mikejhill/portable-document-core": "^0.1.0"
+    "@mikejhill/portable-document-core": "^0.1.1"
   }
 }

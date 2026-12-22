@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20.19.0
+          node-version: 24.24.0 # npm trusted publishing needs npm 11.5.1 or later
           cache: npm
           registry-url: https://registry.npmjs.org
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -26,6 +26,15 @@ jobs:
           java-version: "21"
       - run: npm ci
       - run: npm run check
-      - run: npm run release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm authenticates with this job's OIDC token (trusted publishing). Each
+      # package's trusted publisher on npmjs.com names this file and environment.
+      - name: Publish to npm
+        run: npm run release
+      # After a partial failure, re-run this job: published versions are skipped,
+      # and `changeset tag` adds every package tag the remote is still missing.
+      - name: Push package tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npx changeset tag
+          git push origin --tags

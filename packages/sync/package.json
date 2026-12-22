@@ -1,6 +1,6 @@
 {
   "name": "@mikejhill/portable-document-sync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Durable optimistic-concurrency replication with rebasing, coalescing, and typed conflicts.",
   "type": "module",
   "license": "MIT",
@@ -30,6 +30,6 @@
     "build": "tsup src/index.ts --format esm --dts --clean --sourcemap"
   },
   "dependencies": {
-    "@mikejhill/portable-document-core": "^0.1.0"
+    "@mikejhill/portable-document-core": "^0.1.1"
   }
 }
