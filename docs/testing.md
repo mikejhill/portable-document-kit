@@ -45,7 +45,8 @@ guaranteed cleanup. That smoke test supplements rather than replaces emulator co
 
 CI separates static analysis, unit coverage, Firebase emulator integration, production builds, and
 package installation. Each job has read-only repository permissions unless a release explicitly
-needs more. Dependency review runs for pull requests and CodeQL scans JavaScript and TypeScript.
+needs more. Dependency review runs for pull requests. The `ci-pass` job combines these jobs into the
+one check `main` requires. CodeQL scans JavaScript, TypeScript, and the GitHub Actions workflows.
 
 ## Coverage Policy
 
