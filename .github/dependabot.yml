@@ -6,9 +6,11 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+    # Major updates get their own PRs, so that one does not hold up the others.
     groups:
       actions:
         patterns: ["*"]
+        update-types: [minor, patch]
     cooldown:
       default-days: 7
 
@@ -19,7 +21,6 @@ updates:
     commit-message:
       prefix: build
       prefix-development: chore
-    # Major updates get their own PRs, so that one does not hold up the others.
     groups:
       runtime:
         dependency-type: production
