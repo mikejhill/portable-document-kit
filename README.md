@@ -34,8 +34,9 @@ npm install @mikejhill/portable-document-firebase firebase
 npm install @mikejhill/portable-document-react react
 ```
 
-Node 20.19 or newer is required for development and package tooling. Runtime packages are ESM and
-browser-first. Browser adapters delay access to browser globals until an adapter is constructed.
+Node 20.19 or newer is required for development and package tooling. The Firestore rules tests need
+Node 22 or newer and Java 25. Runtime packages are ESM and browser-first. Browser adapters delay
+access to browser globals until an adapter is constructed.
 
 ## Minimal Document
 
