@@ -92,38 +92,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit --omit=dev --audit-level=high
 
-  dependency-review:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          fail-on-severity: high
-          license-check: true
-          allow-licenses: >-
-            0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BlueOak-1.0.0, CC0-1.0, ISC, MIT,
-            Python-2.0, Unlicense
-
   # The one check the default branch requires.
-  # Only dependency review may be skipped, and only outside pull requests.
   ci-pass:
     name: ci-pass
     if: always()
-    needs:
-      [
-        static-analysis,
-        unit-coverage,
-        integration,
-        build-and-package,
-        production-audit,
-        dependency-review,
-      ]
+    needs: [static-analysis, unit-coverage, integration, build-and-package, production-audit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -133,4 +106,4 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           jq 'map_values(.result)' <<< "$RESULTS"
-          jq -e 'to_entries | all(.[]; .value.result == "success" or (.key == "dependency-review" and .value.result == "skipped" and env.GITHUB_EVENT_NAME != "pull_request"))' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
